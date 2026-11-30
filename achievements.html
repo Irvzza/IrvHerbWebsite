@@ -238,7 +238,7 @@
 
     <!-- You may change this to your own background video -->
     <video class="background-video" autoplay muted loop playsinline>
-        <source src="aboutbg.mp4" type="video/mp4">
+        <source src="BLueS.mp4" type="video/mp4">
     </video>
 
     <main class="achievements-page">
@@ -295,6 +295,29 @@
         </a>
 
     </main>
+<audio id="backHomeSound" src="back-home-click.mp3" preload="auto"></audio>
 
+<script>
+    const backHomeSound = document.getElementById("backHomeSound");
+    const backHomeButton = document.querySelector(".back-button");
+
+    if (backHomeButton) {
+        backHomeButton.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            const homePage = this.href;
+
+            backHomeSound.currentTime = 0;
+
+            backHomeSound.play().then(() => {
+                setTimeout(() => {
+                    window.location.href = homePage;
+                }, 250);
+            }).catch(() => {
+                window.location.href = homePage;
+            });
+        });
+    }
+</script>
 </body>
 </html>

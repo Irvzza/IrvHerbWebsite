@@ -237,7 +237,7 @@
 <body>
 
     <video class="background-video" autoplay muted loop playsinline>
-        <source src="aboutbg.mp4" type="video/mp4">
+        <source src="aboutbg copy 2.mp4" type="video/mp4">
     </video>
 
     <main class="about-card">
@@ -259,10 +259,11 @@
             </p>
 
             <div class="skills">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>Creative Design</span>
-            </div>
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>Java</span>
+    <span>Creative Design</span>
+</div>
 
             <a class="back-button" href="index.html">
                 ← Back to Home
@@ -273,13 +274,36 @@
             <div class="photo-frame">
                 <img
                     class="profile-picture"
-                    src="profile.jpg"
+                    src="irvyz.jpg"
                     alt="Picture of Irv John Wong"
                 >
             </div>
         </aside>
 
     </main>
+<audio id="backHomeSound" src="persona-click copy.mp3" preload="auto"></audio>
 
+<script>
+    const backHomeSound = document.getElementById("backHomeSound");
+    const backHomeButton = document.querySelector(".back-button");
+
+    if (backHomeButton) {
+        backHomeButton.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            const homePage = this.href;
+
+            backHomeSound.currentTime = 0;
+
+            backHomeSound.play().then(() => {
+                setTimeout(() => {
+                    window.location.href = homePage;
+                }, 250);
+            }).catch(() => {
+                window.location.href = homePage;
+            });
+        });
+    }
+</script>
 </body>
 </html>

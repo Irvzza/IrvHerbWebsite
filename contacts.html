@@ -289,6 +289,29 @@
         </a>
 
     </main>
+<audio id="backHomeSound" src="persona-click copy.mp3" preload="auto"></audio>
 
+<script>
+    const backHomeSound = document.getElementById("backHomeSound");
+    const backHomeButton = document.querySelector(".back-button");
+
+    if (backHomeButton) {
+        backHomeButton.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            const homePage = this.href;
+
+            backHomeSound.currentTime = 0;
+
+            backHomeSound.play().then(() => {
+                setTimeout(() => {
+                    window.location.href = homePage;
+                }, 250);
+            }).catch(() => {
+                window.location.href = homePage;
+            });
+        });
+    }
+</script>
 </body>
 </html>

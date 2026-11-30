@@ -47,7 +47,6 @@
             padding-bottom: 120px;
         }
 
-    
         .title-area {
             position: fixed;
             top: 35px;
@@ -121,6 +120,11 @@
 
         .skill-card:nth-child(4) {
             transform: rotate(-2deg) translateY(18px);
+            background: linear-gradient(
+                135deg,
+                rgba(106, 143, 220, 0.96),
+                rgba(39, 65, 145, 0.96)
+            );
         }
 
         .skill-card:hover {
@@ -168,15 +172,14 @@
             width: 25%;
         }
 
-        .javascript-level {
-            width: 15%;
+        .java-level {
+            width: 10%;
         }
 
         .design-level {
             width: 45%;
         }
 
-        /* BACK TO HOME - lower-right corner */
         .back-button {
             position: fixed;
             right: 35px;
@@ -250,7 +253,7 @@
 <body>
 
     <video class="background-video" autoplay muted loop playsinline>
-        <source src="aboutbg.mp4" type="video/mp4">
+        <source src="BLueS.mp4" type="video/mp4">
     </video>
 
     <div class="title-area">
@@ -289,7 +292,17 @@
                     <span class="css-level"></span>
                 </div>
             </article>
-            
+
+            <article class="skill-card">
+                <h2>JAVA</h2>
+                <p>
+                    Learning to create programs, solve problems, and build
+                    applications using Java.
+                </p>
+
+                <div class="level">
+                    <span class="java-level"></span>
+                </div>
             </article>
 
             <article class="skill-card">
@@ -310,6 +323,29 @@
     <a class="back-button" href="index.html">
         ← BACK TO HOME
     </a>
+
+    <audio id="backHomeSound" src="persona-click copy.mp3" preload="auto"></audio>
+
+    <script>
+        const backHomeSound = document.getElementById("backHomeSound");
+        const backHomeButton = document.querySelector(".back-button");
+
+        backHomeButton.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            const homePage = this.href;
+
+            backHomeSound.currentTime = 0;
+
+            backHomeSound.play().then(() => {
+                setTimeout(() => {
+                    window.location.href = homePage;
+                }, 250);
+            }).catch(() => {
+                window.location.href = homePage;
+            });
+        });
+    </script>
 
 </body>
 </html>
